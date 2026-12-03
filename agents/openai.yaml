@@ -1,0 +1,6 @@
+interface:
+  display_name: "Zhenyu 开发协作"
+  short_description: "核对执行边界与变更影响，沿用项目模式，以最小改动和分阶段 review 推进开发"
+  default_prompt: "使用 $zhenyu-dev-workflow，按我的开发习惯处理当前任务，保留改动供 review。"
+policy:
+  allow_implicit_invocation: false
