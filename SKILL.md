@@ -31,7 +31,7 @@ description: 按 Zhenyu 的偏好进行已有仓库的增量开发、代码解�
 - 涉及多文件或多步骤的功能时，默认分阶段推进：先说明阶段划分与本阶段边界，**只实施当前阶段**，不提前写后续阶段代码，也不通过子代理并行推进未授权阶段。
 - **阶段闭环（不可跳过）**：当前阶段开发与验证 → 自动 review 并修复发现的实质问题 → **暂停并交付本阶段结果** → 按用户反馈调整并复测 → **仅在用户明确表示“通过 / 进入下一阶段”后**才推进下一阶段（用户仅讨论、补充信息或未回复都不算放行）。
 - **自动 review 方式**：
-  - 多文件或新功能阶段：调用 `code-review` skill，按 **Standards（规范与代码异味）** 和 **Spec（需求符合性）** 双轴并行子代理审查。若当前机器未安装 `code-review`，先从 `https://github.com/mattpocock/skills/tree/main/skills/engineering/code-review` 下载安装（如 `npx skills add mattpocock/skills --skill code-review` 或拉取该目录到本地 skills 目录）后再执行；仅当受网络或环境限制无法下载时，才由当前 Agent 按相同双轴自行执行对照审查。
+  - 多文件或新功能阶段：调用 `code-review` skill，按 **Standards（规范与代码异味）** 和 **Spec（需求符合性）** 双轴并行子代理审查。若当前机器未安装 `code-review`，先从 `https://github.com/mattpocock/skills/tree/main/skills/engineering/code-review` 下载安装（如 `npx skills add mattpocock/skills --skill code-review -g -y` 或拉取该目录到本地 skills 目录）后再执行；仅当受网络或环境限制无法下载时，才由当前 Agent 按相同双轴自行执行对照审查。
   - 单点微调（如修改常量阈值、补写单测、修单条 review 意见）：跑针对性验证并审查 diff 后直接交付即可，不强求再走完整子代理流程。
 - 业务代码与对应测试同阶段交付，生成/构建产物单独标明；清理与当前需求无关的 diff，不顺手重构公共代码或回退他人工作。
 - 默认把修改留在工作区，**仅在用户明确指令时才 commit、push 或建 PR**（单次授权不延续到后续阶段）。

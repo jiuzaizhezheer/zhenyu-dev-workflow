@@ -14,7 +14,7 @@
 通过 `skills` CLI 安装：
 
 ```bash
-npx skills add jiuzaizhezheer/zhenyu-dev-workflow
+npx skills add jiuzaizhezheer/zhenyu-dev-workflow -g
 ```
 
 或直接克隆到本地 skills 目录：
@@ -28,7 +28,7 @@ git clone https://github.com/jiuzaizhezheer/zhenyu-dev-workflow.git ~/.agents/sk
 多文件或新功能阶段的自动 Review 默认使用 `code-review` skill（双轴并行审查：Standards + Spec）：
 
 - 上游地址：<https://github.com/mattpocock/skills/tree/main/skills/engineering/code-review>
-- 安装命令：`npx skills add mattpocock/skills --skill code-review`
+- 安装命令：`npx skills add mattpocock/skills --skill code-review -g`
 - 若新机器尚未安装，`SKILL.md` 已指引 Agent 先尝试安装该 skill；若受网络或环境限制无法下载，会自动降级为本地双轴对照审查。
 
 ## 目录结构
